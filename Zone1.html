@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<title>Zones de danger</title>
+<meta name="claude:search" content="Application routière personnelle : GPS du téléphone, zones de danger privées, signalements d’accident, travaux, animal et objet qui expirent seuls, alarme sonore à l’approche. Trois onglets, thème clair ou sombre.">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--txt:#101828;--mut:#5b6678;--line:#d5dbe6;--acc:#ff7a1a;--bad:#d62828;--ok:#14a085;--fx:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M20 3 38 33H2Z' fill='%23fff' stroke='%23e0312c' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 13v10' stroke='%23111' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='28' r='2' fill='%23111'/%3E%3C/svg%3E");box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#151c33;--txt:#eef2ff;--mut:#9aa6c4;--line:#27314f;--bad:#ff4d4d}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#151c33;--txt:#eef2ff;--mut:#9aa6c4;--line:#27314f;--bad:#ff4d4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,system-ui,Roboto,Helvetica,Arial,sans-serif;padding:12px 12px 100px;max-width:560px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,.sp,.d,.al,.tb span{font-family:var(--fx)}
+h1{display:flex;align-items:center;gap:12px;font-size:38px;font-weight:800;margin:6px 0 14px}
+h1::before{content:"";flex:none;width:44px;height:39px;background:var(--sign) center/contain no-repeat}
+h2{font-size:23px;font-weight:700;margin:22px 0 8px}
+.m,small{color:var(--mut)}
+.al{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bad);color:#fff;font-size:32px;font-weight:800;line-height:1.1;padding:20px 16px;border-radius:18px;margin-bottom:12px;text-align:center}
+.al.s{background:#f2a900;color:#000}
+.al.fl{animation:fl .4s steps(1) infinite}
+@keyframes fl{50%{background:#ffd400;color:#000}}
+@media(prefers-reduced-motion:reduce){.al.fl{animation:none}}
+.mu,.go,.b2{width:100%;font:inherit;font-size:19px;font-weight:700;border:0;border-radius:16px;padding:16px;margin:10px 0 0}
+.mu{background:#fff;color:#000;font-size:19px}
+.row{display:flex;gap:10px}.row .mu{width:auto;flex:1;margin-top:10px}.mu.dl{background:#1b1b1b;color:#fff}
+.go{background:linear-gradient(135deg,#ff7a1a,#ff3d6e);color:#fff;font-size:21px}
+.go.run{background:linear-gradient(135deg,#14a085,#2bc48a)}
+.b2{background:var(--card);color:var(--txt);border:2px solid var(--acc)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--mut)}
+.sp{font-size:84px;font-weight:800;line-height:.9;color:var(--acc);margin-right:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:20px;padding:16px 8px;color:#fff;font-weight:800;font-size:26px;background:var(--c);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 62%,#000))}
+.tb:active{transform:scale(.97)}
+.tb:disabled{opacity:.4}
+.tb.w{grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px}
+.em{font-size:42px;line-height:1}
+.sg{display:block;width:100%;height:100%;min-width:44px;min-height:40px;background:var(--sign) center/contain no-repeat}
+.tb .sg{width:56px;height:50px}
+.ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;padding:7px;background:var(--c);background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 62%,#000))}
+.e{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.bd{flex:1;min-width:0}.bd b{font-size:18px;word-break:break-word}.bd small{display:block}
+.d{float:right;font-size:26px;font-weight:800;color:var(--acc)}
+.bd button,.mp{font:inherit;font-weight:700;border:0;background:none;color:var(--acc);padding:8px 14px 0 0;text-decoration:none}
+.bd .del{color:var(--bad)}
+label{display:block;margin-top:16px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:8px 0}
+textarea{width:100%;font:13px monospace;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt)}
+#sgn{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:94px;height:94px;border-radius:50%;background:#fff;border:11px solid #d62828;color:#111;display:grid;place-items:center;font:800 40px var(--fx);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hw{position:relative}
+.sp.over{color:var(--bad)}
+.lim{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.lim button{flex:1 0 auto;min-width:56px;font:inherit;font-weight:800;font-size:18px;padding:12px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--txt)}
+.lim button.on{border-color:#d62828;background:#d62828;color:#fff}
+.pn{display:grid;place-items:center;flex:none;width:var(--s,60px);height:var(--s,60px);border-radius:50%;background:#fff;border:calc(var(--s,60px)*.15) solid #d62828;color:#111;font-family:var(--fx);font-weight:800;font-size:calc(var(--s,60px)*.42);line-height:1}
+.sb{flex:none;align-self:center;border:0;background:none;padding:0}
+.sb .pn{box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#ov{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.55)}
+#pk{position:fixed;left:0;right:0;top:0;z-index:20;max-width:560px;margin:0 auto;background:var(--card);border-radius:0 0 24px 24px;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px;transform:translateY(-112%);transition:transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#pk.on{transform:none}
+#pk b{display:block;font-family:var(--fx);font-size:26px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0;justify-items:center}
+.pg button{border:0;background:none;padding:0}
+#pn0{width:100%;font:inherit;font-weight:700;font-size:18px;padding:14px;border-radius:14px;border:2px solid var(--line);background:none;color:var(--txt)}
+@media(prefers-reduced-motion:reduce){#pk{transition:none}}
+.e.nw{border:2px solid #1fa971;background:color-mix(in srgb,#1fa971 14%,var(--card))}
+.e.nw .pn{box-shadow:0 0 0 4px #1fa971}
+.bd small.bg{color:#1fa971;font-weight:800}
+label.b2{display:block;text-align:center;border:2px solid var(--acc);background:var(--card);color:var(--txt);margin-top:10px}
+#ver{position:fixed;top:calc(env(safe-area-inset-top,0px) + 3px);right:10px;z-index:11;font-size:11px;font-weight:700;color:var(--mut);opacity:.7;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:700;padding:6px 0;border-radius:14px}
+nav button i{display:block;font-style:normal;font-size:26px}
+nav button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="ver">v12</div>
+<h1>Zones de danger</h1>
+<div class="al" id="al" hidden><span id="at"></span><div class="row"><button class="mu dl" id="rm">🗑️ Supprimer</button></div></div>
+
+<main id="v1">
+<div class="hw"><div class="hero" id="st">Appuie sur Démarrer pour activer le GPS.</div><div id="sgn" hidden></div></div>
+<button class="go" id="go">Démarrer</button>
+<h2>Signaler ici</h2>
+<div class="grid" id="bt"></div>
+<p class="m" id="ms" aria-live="polite">Les boutons s’activent quand le GPS est prêt.</p>
+<label for="r">Distance d’alerte : <b id="rv">500</b> m</label>
+<input type="range" id="r" min="100" max="2000" step="50" value="500">
+</main>
+
+<main id="v2" hidden>
+<h2>Mes zones de danger</h2>
+<p class="m">Personnelles : elles ne sont jamais partagées. Touche le panneau d’une zone pour choisir ou changer sa limitation.</p>
+<div id="zl"></div>
+<h2>Base officielle des radars fixes</h2>
+<p class="m">Liste du ministère de l’Intérieur (data.gouv.fr), pour usage personnel. Elle donne aussi la limitation de chaque radar. Quand un radar n’existe plus, appuie sur « Supprimer » dans l’alerte.</p>
+<p id="bn"></p>
+<button class="b2" id="bi">Importer depuis data.gouv.fr</button>
+<label class="b2" id="bl">Ou choisir un fichier CSV<input type="file" id="bf" accept=".csv,text/csv,text/plain" hidden></label>
+<button class="b2" id="bx">Retirer la base importée</button>
+<p class="m" id="bm"></p>
+<h2>Sauvegarde et transfert</h2>
+<textarea id="tx" rows="4" placeholder="Les zones exportées apparaissent ici. Pour importer, colle-les ici."></textarea>
+<button class="b2" id="ex">Exporter mes zones</button>
+<button class="b2" id="im">Importer les zones collées</button>
+<p class="m" id="tm"></p>
+</main>
+
+<main id="v3" hidden>
+<h2>Signalements actifs</h2>
+<p class="m">Ils disparaissent seuls après un délai : accident 1 h 30, travaux 2 jours, animal 30 min, objet 1 h. « Toujours là » prolonge, « Plus là » supprime.</p>
+<div id="sl"></div>
+</main>
+
+<div id="ov" hidden></div>
+<div id="pk" role="dialog" aria-label="Limitation de vitesse"><b>Quelle limitation de vitesse ?</b><div class="pg" id="pg"></div><button id="pn0">Sans limite</button><p class="m" id="pt">Sans choix, la zone est enregistrée sans limite après 10 secondes.</p></div>
+<nav><button data-v="1" class="on"><i>🚗</i>Route</button><button data-v="2"><i>📍</i>Zones</button><button data-v="3"><i>⚠️</i>Signalés</button></nav>
+
+<script>
+const $=i=>document.getElementById(i),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+rad=x=>x*Math.PI/180,
+ang=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d},
+brg=(a,b,c,d)=>{const y=Math.sin(rad(d-b))*Math.cos(rad(c)),x=Math.cos(rad(a))*Math.sin(rad(c))-Math.sin(rad(a))*Math.cos(rad(c))*Math.cos(rad(d-b));return(Math.atan2(y,x)*180/Math.PI+360)%360},
+hd=c=>c&&c.heading!=null&&!isNaN(c.heading)&&c.speed>=3?c.heading:null,
+ok=(o,d)=>{const c=hd(pos);if(c==null)return true;if(o.h!=null&&ang(c,o.h)>70)return false;return d<40||ang(c,brg(pos.latitude,pos.longitude,o.lat,o.lon))<=100},
+dist=(a,b,c,d)=>{const p=rad(c-a),l=rad(d-b),x=Math.sin(p/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(l/2)**2;return 12742000*Math.asin(Math.sqrt(x))},
+fmt=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+' km',
+T={d:['Zone de danger','','#e0312c'],a:['Accident','💥','#ff6a3d',90],t:['Travaux','🚧','#f2a900',2880],n:['Animal','🦌','#2fa866',30],o:['Objet','📦','#4a7cff',60]},
+ld=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}},
+sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+em=k=>k==='d'?'<b class="sg"></b>':T[k][1],
+tile=k=>'<span class="ic" style="--c:'+T[k][2]+'">'+em(k)+'</span>';
+let Z=ld('zones','[]'),S=ld('sig','[]'),AL=Math.min(2000,Math.max(100,+ld('alerte','500')||500)),
+pos=null,wid=null,wl=null,sir=null,bel=null,ring={},near=null,hide=false,arm=false,mute=false,last=0,nb=0,wok=false,pend='',tgt=null,tm=null,hl=null,B=ld('base','[]');
+if(!Array.isArray(B))B=[];
+if(!Array.isArray(Z))Z=[];if(!Array.isArray(S))S=[];
+
+const mk=(sec,fn)=>{const sr=8000,n=sr*sec|0,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)b.setInt16(44+i*2,fn(i/sr)*30000,true);
+ return URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}))},
+beep=()=>{try{if(sir){sir.currentTime=0;sir.play().catch(()=>{})}}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}},
+bell=()=>{try{if(bel){bel.currentTime=0;bel.play().catch(()=>{})}}catch(e){}},
+au=u=>{const a=new Audio(u);a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{});return a},
+items=()=>{const n=Date.now();S=S.filter(s=>s.exp>n);
+ return Z.map(z=>({t:'d',ref:z,h:z.h,lat:z.lat,lon:z.lon})).concat(B.map(z=>({t:'d',ref:z,lat:z.lat,lon:z.lon}))).concat(S.map(s=>({t:s.t,id:s.id,ref:s,h:s.h,lat:s.lat,lon:s.lon})))},
+left=s=>{const m=Math.max(1,Math.round((s.exp-Date.now())/6e4));return m>=1440?Math.round(m/1440)+' j':m>=90?Math.round(m/60)+' h':m+' min'},
+toast=t=>{$('ms').textContent=t},
+dz=()=>{$('zl').innerHTML=Z.length?Z.map((z,i)=>[z,i]).reverse().sort((a,b)=>(b[0]===hl)-(a[0]===hl)).map(([z,i])=>'<div class="e'+(z===hl?' nw':'')+'">'+tile('d')+'<div class="bd"><b>'+esc(z.name)+'</b>'+(z===hl?'<small class="bg">Dernière zone détectée ou ajoutée'+(z.v?'':' : touche le panneau pour choisir sa limite')+'</small>':'')+(pos?'<span class="d">'+fmt(dist(pos.latitude,pos.longitude,z.lat,z.lon))+'</span>':'')+'<small>Alerte à '+AL+' m, ajoutée le '+esc(z.date)+'</small><a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+z.lat+','+z.lon+'">Voir sur la carte</a><button class="del" data-z="'+i+'">'+(pend==='z'+i?'Confirmer ?':'Supprimer')+'</button></div><button class="sb" data-i="'+i+'" aria-label="Changer la limitation">'+sign(z.v,58)+'</button></div>').join(''):'<p class="m">Aucune zone pour l’instant. Appuie sur « Zone de danger » quand tu es sur place.</p>'},
+ds=()=>{items();$('sl').innerHTML=S.length?S.map(s=>'<div class="e">'+tile(s.t)+'<div class="bd"><b>'+T[s.t][0]+'</b>'+(pos?'<span class="d">'+fmt(dist(pos.latitude,pos.longitude,s.lat,s.lon))+'</span>':'')+'<small>Disparaît dans '+left(s)+'</small><button data-s="'+s.id+'" data-a="ok">Toujours là</button><button class="del" data-s="'+s.id+'" data-a="no">Plus là</button></div></div>').join(''):'<p class="m">Aucun signalement actif.</p>'},
+draw=()=>{dz();ds()},
+onPos=p=>{pos=p.coords;document.querySelectorAll('.tb').forEach(b=>b.disabled=false);
+ const v=pos.speed!=null&&pos.speed>=0?'<div><span class="sp">'+Math.round(pos.speed*3.6)+'</span> km/h</div>':'';
+ $('st').innerHTML=v+'GPS actif, précision '+Math.round(pos.accuracy)+' m'+(wok?', écran maintenu allumé':', mise en veille non bloquée : règle la veille du téléphone sur « jamais »');
+ const ins=items().filter(o=>{const d=dist(pos.latitude,pos.longitude,o.lat,o.lon);return d<=AL&&ok(o,d)});
+ const dng=ins.some(o=>o.t==='d');near=ins.map(o=>[o,dist(pos.latitude,pos.longitude,o.lat,o.lon)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])[0]||null;
+ if(!ins.length){mute=false;nb=0;ring={};hide=false}
+ else{if(dng&&!mute&&Date.now()-last>2200){last=Date.now();beep();if(++nb>=3)mute=true}
+  ins.forEach(o=>{if(o.t!=='d'&&!ring[o.id]){ring[o.id]=1;o.ref.exp=Date.now()+T[o.t][3]*6e4;sv('sig',S);if(!dng&&!mute)bell()}})}
+ $('al').hidden=!ins.length||hide;$('al').className='al'+(dng?(mute?'':' fl'):' s');
+ $('at').textContent='⚠️ '+[...new Set(ins.map(o=>T[o.t][0]))].join(', ');
+ if(near&&near.t==='d')hl=near.ref;
+ const lm=near&&near.t==='d'?near.ref.v:0;
+ $('sgn').hidden=!lm;if(lm)$('sgn').textContent=lm;
+ const sp=document.querySelector('.sp');if(sp)sp.classList.toggle('over',!!lm&&pos.speed*3.6>lm);
+ draw()},
+onErr=e=>$('st').textContent=e.code===1?'Accès à la position refusé. Autorise-la pour ce site dans les réglages du téléphone.':'GPS indisponible : '+e.message,
+wake=async()=>{try{wl=await navigator.wakeLock.request('screen');wok=true;wl.addEventListener('release',()=>wok=false)}catch(e){wok=false}};
+
+$('bt').innerHTML=Object.keys(T).map(k=>'<button class="tb'+(k==='d'?' w':'')+'" data-k="'+k+'" style="--c:'+T[k][2]+'" disabled><span class="em">'+em(k)+'</span><span>'+T[k][0]+'</span></button>').join('');
+const sign=(v,s)=>'<span class="pn" style="--s:'+s+'px">'+(v||'')+'</span>',
+openPk=t=>{tgt=t;$('ov').hidden=false;$('pk').classList.add('on');$('pt').hidden=t.m!=='new';clearTimeout(tm);if(t.m==='new')tm=setTimeout(()=>pick(0),10000)},
+closePk=()=>{$('ov').hidden=true;$('pk').classList.remove('on');clearTimeout(tm);tgt=null},
+pick=v=>{if(!tgt)return;const t=tgt;closePk();
+ if(t.m==='new'){const s=t.snap,ds_=s.d.toLocaleDateString('fr-FR');
+  Z.push({name:'Zone du '+ds_+' à '+s.d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),lat:s.lat,lon:s.lon,date:ds_,h:s.h,v});hl=Z[Z.length-1];sv('zones',Z);mute=true;
+  toast('Zone de danger ajoutée'+(v?' ('+v+' km/h)':''))}
+ else{Z[t.i].v=v;sv('zones',Z)}
+ draw()};
+$('pg').innerHTML=[20,30,50,70,80,90,110,130].map(v=>'<button data-v="'+v+'" aria-label="'+v+' km/h">'+sign(v,66)+'</button>').join('');
+$('pg').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.v)};
+$('pn0').onclick=()=>pick(0);
+$('ov').onclick=()=>{if(tgt&&tgt.m==='new')pick(0);else closePk()};
+$('bt').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!pos)return;const k=b.dataset.k;
+ if(k==='d'){openPk({m:'new',snap:{lat:pos.latitude,lon:pos.longitude,h:hd(pos),d:new Date()}});return}
+ S.push({id:Date.now(),t:k,lat:pos.latitude,lon:pos.longitude,exp:Date.now()+T[k][3]*6e4,h:hd(pos)});sv('sig',S);
+ mute=true;toast('Ajouté à ta position : '+T[k][0]);draw()};
+$('go').onclick=()=>{
+ if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null;pos=null;$('go').textContent='Démarrer';$('go').classList.remove('run');document.querySelectorAll('.tb').forEach(b=>b.disabled=true);$('st').textContent='GPS arrêté.';$('al').hidden=true;$('sgn').hidden=true;try{wl&&wl.release()}catch(e){}draw();return}
+ if(!navigator.geolocation){$('st').textContent='Ce navigateur n’a pas de GPS.';return}
+ try{sir=au(mk(1.8,t=>Math.sin(2*Math.PI*(Math.floor(t/.3)%2?660:1100)*t)>0?1:-1));bel=au(mk(1.2,t=>{const u=t%.6;return(Math.sin(6.283*1320*u)+.4*Math.sin(6.283*2640*u))*Math.exp(-u*6)*.55}))}catch(e){sir=null}
+ wid=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+ $('go').textContent='Arrêter';$('go').classList.add('run');$('st').textContent='Recherche du signal GPS…';wake()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wid!=null)wake()});
+$('rm').onclick=()=>{
+ if(!arm){arm=true;$('rm').textContent='Confirmer ?';setTimeout(()=>{arm=false;$('rm').textContent='🗑️ Supprimer'},3000);return}
+ arm=false;$('rm').textContent='🗑️ Supprimer';
+ if(near){if(near.t==='d'){Z=Z.filter(z=>z!==near.ref);sv('zones',Z);B=B.filter(z=>z!==near.ref);sv('base',B);bn()}else{S=S.filter(s=>s!==near.ref);sv('sig',S)}}
+ near=null;mute=false;$('al').hidden=true;$('sgn').hidden=true;draw()};
+$('r').oninput=()=>{AL=+$('r').value;$('rv').textContent=AL;sv('alerte',AL);draw()};
+$('zl').onclick=e=>{const sb=e.target.closest('.sb');if(sb){openPk({m:'zone',i:+sb.dataset.i});return}const b=e.target.closest('button[data-z]');if(!b)return;const i=b.dataset.z;
+ if(pend!=='z'+i){pend='z'+i;draw();return}
+ Z.splice(+i,1);pend='';sv('zones',Z);draw()};
+$('sl').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;const id=+b.dataset.s;
+ if(b.dataset.a==='no')S=S.filter(s=>s.id!==id);else S.forEach(s=>{if(s.id===id)s.exp=Date.now()+T[s.t][3]*6e4});
+ sv('sig',S);draw()};
+const bn=()=>{$('bn').textContent=B.length?'Base importée : '+B.length+' radars.':'Aucune base importée.'},
+imp=txt=>{const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());if(L.length<2)return 0;
+ const sep=(L[0].match(/;/g)||[]).length>(L[0].match(/,/g)||[]).length?';':',',
+ sp=l=>{const r=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){r.push(c);c=''}else c+=ch}r.push(c);return r},
+ H=sp(L[0]).map(x=>x.trim().toLowerCase()),ix=re=>H.findIndex(h=>re.test(h)),a=ix(/lat/),o=ix(/lon|lng/),v=ix(/vma|vitesse/);
+ if(a<0||o<0)return -1;
+ const out=[];for(let i=1;i<L.length;i++){const r=sp(L[i]),la=parseFloat(String(r[a]).replace(',','.')),lo=parseFloat(String(r[o]).replace(',','.'));
+  if(la>=41&&la<=52&&lo>=-6&&lo<=10)out.push({lat:la,lon:lo,v:v>=0?Math.round(parseFloat(r[v]))||0:0})}
+ if(out.length){B=out;sv('base',B)}return out.length},
+done=n=>{$('bm').textContent=n>0?n+' radars importés. Réimporter remet ceux que tu as supprimés.':n===-1?'Colonnes latitude et longitude introuvables dans ce fichier.':'Aucun radar trouvé dans ce fichier.';bn()};
+$('bi').onclick=async()=>{$('bm').textContent='Téléchargement…';
+ try{const r=await fetch('https://www.data.gouv.fr/fr/datasets/r/17f7cfd9-a5fe-4b6a-9f5d-3625feaa396e');if(!r.ok)throw 0;done(imp(await r.text()))}
+ catch(e){$('bm').textContent='Téléchargement impossible depuis la page. Télécharge le fichier CSV sur data.gouv.fr (« Liste des radars fixes en France »), puis choisis-le avec le bouton en dessous.'}};
+$('bf').onchange=async()=>{const f=$('bf').files[0];if(f)done(imp(await f.text()))};
+$('bx').onclick=()=>{if($('bx').textContent!=='Confirmer ?'){$('bx').textContent='Confirmer ?';setTimeout(()=>$('bx').textContent='Retirer la base importée',3000);return}
+ B=[];sv('base',B);$('bx').textContent='Retirer la base importée';bn();$('bm').textContent='Base retirée.'};
+$('ex').onclick=async()=>{if(!Z.length){$('tm').textContent='Aucune zone à exporter.';return}
+ const t=JSON.stringify(Z);$('tx').value=t;$('tx').select();let c=false;
+ try{await navigator.clipboard.writeText(t);c=true}catch(e){}
+ $('tm').textContent=c?Z.length+' zone(s) copiée(s). Colle-les dans un message.':Z.length+' zone(s) dans la case : sélectionne le texte, copie-le et envoie-le.'};
+$('im').onclick=()=>{let a;try{a=JSON.parse($('tx').value)}catch(e){a=null}
+ if(!Array.isArray(a)){$('tm').textContent='Texte non reconnu : colle le texte exporté en entier.';return}
+ let n=0;a.forEach(z=>{if(z&&typeof z.lat==='number'&&typeof z.lon==='number'&&!Z.some(y=>y.lat===z.lat&&y.lon===z.lon)){Z.push({name:String(z.name||'Zone').slice(0,40),lat:z.lat,lon:z.lon,date:String(z.date||'').slice(0,20),h:typeof z.h==='number'?z.h:null,v:+z.v||0});n++}});
+ sv('zones',Z);draw();$('tm').textContent=n+' zone(s) ajoutée(s).'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ [1,2,3].forEach(i=>$('v'+i).hidden=i!=b.dataset.v);
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)});
+$('r').value=AL;$('rv').textContent=AL;
+hl=Z[Z.length-1]||null;bn();setInterval(ds,30000);
+draw();
+</script>
+</body>
+</html>
